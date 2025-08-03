@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa para ti</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(270deg, #ffd6e8, #f9d7ff, #ffc6d9, #fad0c4);
+      background-size: 800% 800%;
+      animation: gradiente 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h2 {
+      color: #fff;
+      font-size: 1.2em;
+      margin-bottom: 60px;
+      text-shadow: 0 0 8px rgba(255,255,255,0.7);
+      transition: all 1s ease;
+    }
+
+    .carta-container {
+      position: relative;
+      width: 220px;
+      height: 150px;
+      cursor: pointer;
+    }
+
+    .imagen-carta {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      object-fit: cover;
+      z-index: 3;
+      transition: all 1.2s ease;
+      animation: pulso 2s infinite;
+    }
+
+    .imagen-mensaje {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid #ff4d6d;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      object-fit: cover;
+      z-index: 10;
+      opacity: 0;
+      animation: aparecer-imagen 2s ease-in-out;
+    }
+
+    .ocultar-imagen {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-100px);
+    }
+
+    .sobre {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border: 2px solid #ff4d6d;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 1s ease;
+      z-index: 2;
+    }
+
+    .sobre::before {
+      content: "❤";
+      font-size: 2.5em;
+      color: #ff4d6d;
+      margin-bottom: 5px;
+    }
+
+    .nombre {
+      color: #ff4d6d;
+      font-weight: bold;
+      font-size: 1em;
+      text-shadow: 0 0 6px rgba(255,255,255,0.8);
+      animation: brillo 2s infinite alternate;
+    }
+
+    .mensaje {
+      margin-top: 80px;
+      font-size: 1.1em;
+      text-align: center;
+      color: #ff4d6d;
+      background: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      display: none;
+      max-width: 50vw;
+      width: auto;
+      min-width: 150px;
+      min-height: 60px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .mostrar-mensaje {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ocultar-sobre {
+      opacity: 0;
+      transform: translateY(-100px);
+      pointer-events: none;
+    }
+
+    .mover-contador {
+      transform: translateY(-200px);
+    }
+
+    .heart_love {
+      position: absolute;
+      width: 120px;
+      height: 100px;
+      animation: flotar 6s infinite;
+      transform: scale(0.8);
+      transition: 0.6s;
+      font-size: 2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes aparecer-imagen {
+      0% { 
+        opacity: 0; 
+        transform: translateX(-50%) translateY(-30px) scale(0.5); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: translateX(-50%) translateY(0) scale(1.1); 
+      }
+      100% { 
+        opacity: 1; 
+        transform: translateX(-50%) translateY(0) scale(1); 
+      }
+    }
+
+    @keyframes pulso {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes gradiente {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+
+    @keyframes brillo {
+      from { text-shadow: 0 0 6px rgba(255,255,255,0.8); }
+      to { text-shadow: 0 0 15px rgba(255,255,255,1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .mensaje {
+        font-size: 1em;
+        padding: 12px 20px;
+        min-width: 280px;
+        max-width: 85vw;
+      }
+      
+      h2 {
+        font-size: 1.1em;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2 id="contador"></h2>
+  <div class="carta-container">
+    <!-- AGREGA TU IMAGEN AQUÍ -->
+    <img id="imagen-carta" class="imagen-carta" src="aaaaaaa.jpg" alt="Foto especial">
+    
+    <div id="sobre" class="sobre">
+      <div class="nombre">De: ♥ [Tu nombre] ♥</div>
+      <div class="nombre">Para: ♥ [Nombre de ella] ♥</div>
+    </div>
+  </div>
+  <div id="mensaje" class="mensaje"></div>
+
+  <!-- Imagen que aparecerá con el mensaje -->
+  <img id="imagen-mensaje" class="imagen-mensaje" src="aaaaaaa.jpg" alt="Foto especial">
+
+  <!-- Audio -->
+  <audio id="musica" src="musica.mp3"></audio>
+
+  <script>
+    // CONFIGURA LA FECHA DEL CUMPLE
+    const fechaCumple = new Date(2025, 7, 3, 0, 0, 0); 
+    const contadorEl = document.getElementById("contador");
+    const mensajeEl = document.getElementById("mensaje");
+    const sobreEl = document.getElementById("sobre");
+    const imagenEl = document.getElementById("imagen-carta");
+    const imagenMensajeEl = document.getElementById("imagen-mensaje");
+    const musica = document.getElementById("musica");
+    let abierto = false; // Previene múltiples clics
+
+    // CAMBIA EL MENSAJE AQUÍ
+    const mensaje = "🎉 ¡Feliz cumpleaños mi amor! 🎉 💕 Hoy cumples 20 años y aunque estés lejos por el viaje, quiero que sepas que eres lo mejor que me ha pasado. Mi corazón y amor está contigo siempre 💖 ✨ Eres mi persona favorita, esa personita que llena mis días de luz y ánimo, que me hace sonreír y hasta estresarme 🤨 pero así te amo ❤. Cada día de estos años que he estado contigo me enamoro más de ti 💫 💝 Quiero que sepas que eres mi lugar favorito en este mundo, mi paz y mi locura al mismo tiempo. Celebramos tu cumpleaños aquí, pero mi corazón está celebrando allá contigo 🎈 🌟 Disfruta muchísimo de tranquilidad y paz, estaremos siempre conversando, toma bonitas fotos para que me las enseñes acá y no olvides que aquí hay alguien que te ama mucho y que cuenta los días para tenerte de vuelta, abrazarte y darte muchos saltos 🤗 💞 Feliz cumpleaños a la mujer que amo. Te amo muchísimo y espero que este nuevo año esté lleno de momentos hermosos juntos, porque tu felicidad es la mía 🎊 Te amo muchísimo Ximena, mi amor 💕✨🌙💖";
+
+    function actualizarContador() {
+      const ahora = new Date().getTime();
+      const distancia = fechaCumple.getTime() - ahora;
+
+      if (distancia > 0) {
+        const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const min = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+        const seg = Math.floor((distancia % (1000 * 60)) / 1000);
+
+        contadorEl.innerText = `Faltan ${dias}d ${horas}h ${min}m ${seg}s para tu cumpleaños 🎂`;
+      } else {
+        contadorEl.innerText = "🎁 ¡Ya puedes abrir tu sorpresa! 🎁";
+        // Solo agregar el evento una vez cuando sea el momento
+        if (!abierto) {
+          sobreEl.addEventListener("click", abrirSobre, { once: true });
+        }
+      }
+    }
+
+    function abrirSobre() {
+      if (abierto) return; // Doble protección contra múltiples clics
+      abierto = true;
+
+      // Quitar cursor pointer y deshabilitar clicks
+      sobreEl.style.cursor = "default";
+      sobreEl.style.pointerEvents = "none";
+
+      // Reproducir música si está disponible
+      if (musica) {
+        musica.play().catch(e => console.log("No se pudo reproducir la música"));
+      }
+
+      // Ocultar sobre, imagen y mover contador
+      sobreEl.classList.add("ocultar-sobre");
+      imagenEl.classList.add("ocultar-imagen");
+      contadorEl.classList.add("mover-contador");
+
+      // Mostrar mensaje después de que se oculte el sobre
+      setTimeout(() => {
+        mensajeEl.classList.add("mostrar-mensaje");
+        imagenMensajeEl.style.opacity = "1"; // Mostrar imagen del mensaje
+        escribirTexto(mensaje);
+        // Iniciar animación de corazones
+        setInterval(crearCorazon, 800);
+      }, 1000);
+    }
+
+    function crearCorazon() {
+      if (!abierto) return; // Solo crear corazones si ya se abrió
+
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart_love");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = Math.random() * 3 + 4 + "s";
+      
+      // Alternar entre diferentes corazones
+      const corazones = ["❤", "💖", "💕", "💗", "💝"];
+      corazon.innerText = corazones[Math.floor(Math.random() * corazones.length)];
+      
+      document.body.appendChild(corazon);
+
+      // Remover después de la animación
+      setTimeout(() => {
+        if (corazon.parentNode) {
+          corazon.remove();
+        }
+      }, 7000);
+    }
+
+    // Efecto máquina de escribir mejorado
+    function escribirTexto(texto) {
+      let i = 0;
+      mensajeEl.innerHTML = "";
+      const intervalo = setInterval(() => {
+        mensajeEl.innerHTML += texto.charAt(i);
+        i++;
+        if (i === texto.length) {
+          clearInterval(intervalo);
+        }
+      }, 60); // Velocidad de escritura más suave
+    }
+
+    // Inicializar contador
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+  </script>
+</body>
+</html>
